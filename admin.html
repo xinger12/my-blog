@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - 星の小窝</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- 登录页面 -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card glass">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1>后台管理</h1>
+                <p>星の小窝 · 管理员登录</p>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>👤 用户名</label>
+                    <input type="text" id="loginUser" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label>🔑 密码</label>
+                    <input type="password" id="loginPass" placeholder="请输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>记住登录状态</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary login-btn">登 录</button>
+                <p class="login-hint">💡 默认账号: admin / admin123</p>
+            </form>
+            <a href="index.html" class="back-home">← 返回首页</a>
+        </div>
+    </div>
+
+    <!-- 管理后台 -->
+    <div class="admin-container" id="adminPage" style="display: none;">
+        <!-- 侧边栏 -->
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <div class="admin-avatar">✨</div>
+                <div class="admin-info">
+                    <h3>管理员</h3>
+                    <p>admin@星窝</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                    <span>📊</span> 仪表盘
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('articles')">
+                    <span>📝</span> 文章管理
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('comments')">
+                    <span>💬</span> 评论管理
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('users')">
+                    <span>👥</span> 用户管理
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('settings')">
+                    <span>⚙️</span> 网站设置
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="handleLogout()">🚪 退出登录</button>
+                <a href="index.html" class="btn-visit">🌐 访问网站</a>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="topbar glass">
+                <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                <h2 id="pageTitle">📊 仪表盘</h2>
+                <div class="topbar-right">
+                    <span class="welcome-text">欢迎回来，管理员 ✨</span>
+                </div>
+            </header>
+
+            <!-- 仪表盘 -->
+            <section class="content-section" id="section-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <h3 id="statArticles">3</h3>
+                            <p>文章总数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-info">
+                            <h3 id="statComments">2</h3>
+                            <p>评论总数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-info">
+                            <h3 id="statViews">768</h3>
+                            <p>总阅读量</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3 id="statDate">-</h3>
+                            <p>今日日期</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-section glass">
+                    <h3>📋 最近文章</h3>
+                    <div class="recent-list" id="recentArticles"></div>
+                </div>
+            </section>
+
+            <!-- 文章管理 -->
+            <section class="content-section" id="section-articles" style="display: none;">
+                <div class="section-header">
+                    <h3>📝 文章列表</h3>
+                    <button class="btn btn-primary" onclick="showEditor()">+ 新建文章</button>
+                </div>
+                <div class="articles-table glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>标题</th>
+                                <th>分类</th>
+                                <th>日期</th>
+                                <th>阅读</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="articlesTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- 文章编辑器 -->
+                <div class="editor-section glass" id="editorSection" style="display: none;">
+                    <h3 id="editorTitle">✏️ 编辑文章</h3>
+                    <form onsubmit="saveArticle(event)">
+                        <input type="hidden" id="editArticleId">
+                        <div class="form-group">
+                            <label>标题</label>
+                            <input type="text" id="editTitle" placeholder="文章标题" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>分类</label>
+                                <select id="editTag">
+                                    <option value="日常">日常</option>
+                                    <option value="技术">技术</option>
+                                    <option value="推荐">推荐</option>
+                                    <option value="随笔">随笔</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>封面图URL</label>
+                                <input type="text" id="editCover" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>摘要</label>
+                            <textarea id="editSummary" rows="2" placeholder="文章摘要..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>正文内容 (支持HTML)</label>
+                            <textarea id="editContent" rows="15" placeholder="文章内容..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">💾 保存文章</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideEditor()">取消</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 评论管理 -->
+            <section class="content-section" id="section-comments" style="display: none;">
+                <h3>💬 评论列表</h3>
+                <div class="comments-table glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>文章</th>
+                                <th>用户</th>
+                                <th>内容</th>
+                                <th>日期</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="commentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 用户管理 -->
+            <section class="content-section" id="section-users" style="display: none;">
+                <div class="section-header">
+                    <h3>👥 用户管理</h3>
+                    <div class="user-stats">
+                        <span class="stat-badge">总用户: <strong id="totalUsers">0</strong></span>
+                        <span class="stat-badge">管理员: <strong id="adminCount">1</strong></span>
+                    </div>
+                </div>
+                <div class="users-table glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>头像</th>
+                                <th>用户名</th>
+                                <th>邮箱</th>
+                                <th>注册时间</th>
+                                <th>角色</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+                <!-- 编辑用户弹窗 -->
+                <div class="modal-overlay" id="userModal" style="display: none;">
+                    <div class="modal glass">
+                        <div class="modal-header">
+                            <h3>✏️ 编辑用户</h3>
+                            <button class="modal-close" onclick="closeUserModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="editUserId">
+                            <div class="form-group">
+                                <label>用户名</label>
+                                <input type="text" id="modalUsername" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>角色</label>
+                                <select id="modalRole">
+                                    <option value="user">普通用户</option>
+                                    <option value="vip">VIP用户</option>
+                                    <option value="mod">版主</option>
+                                    <option value="admin">管理员</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>状态</label>
+                                <select id="modalStatus">
+                                    <option value="active">正常</option>
+                                    <option value="banned">封禁</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>简介</label>
+                                <textarea id="modalBio" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="saveUserEdit()">💾 保存</button>
+                            <button class="btn btn-secondary" onclick="closeUserModal()">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 网站设置 -->
+            <section class="content-section" id="section-settings" style="display: none;">
+                <h3>⚙️ 网站设置</h3>
+                <div class="settings-form glass">
+                    <div class="form-group">
+                        <label>网站标题</label>
+                        <input type="text" id="settingTitle" value="✨ 星の小窝">
+                    </div>
+                    <div class="form-group">
+                        <label>副标题</label>
+                        <input type="text" id="settingSubtitle" value="一个热爱生活、热爱技术的二次元爱好者 💫">
+                    </div>
+                    <div class="form-group">
+                        <label>管理员密码</label>
+                        <input type="password" id="settingPassword" placeholder="留空则不修改">
+                    </div>
+                    <div class="form-group">
+                        <label>关于我 - 卡片1</label>
+                        <input type="text" id="settingAbout1" value="热爱编程，喜欢探索新技术，代码是另一种艺术表达方式。">
+                    </div>
+                    <div class="form-group">
+                        <label>关于我 - 卡片2</label>
+                        <input type="text" id="settingAbout2" value="动漫、游戏、轻小说，二次元是最美好的精神家园。">
+                    </div>
+                    <div class="form-group">
+                        <label>联系邮箱</label>
+                        <input type="email" id="settingEmail" value="hello@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>QQ号</label>
+                        <input type="text" id="settingQQ" value="123456789">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub</label>
+                        <input type="text" id="settingGithub" value="github.com/example">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">💾 保存设置</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="user-auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

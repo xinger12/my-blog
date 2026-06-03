@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - 星の小窝</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="article.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"></div>
+    <div class="sakura-container" id="sakura"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar glass">
+        <div class="nav-brand">✨ 星の小窝</div>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 首页</a></li>
+            <li><a href="index.html#about">👤 关于</a></li>
+            <li><a href="index.html#blog" class="active">📝 博客</a></li>
+            <li><a href="index.html#gallery">🖼️ 相册</a></li>
+            <li><a href="index.html#contact">💌 联系</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- 文章内容 -->
+    <article class="article-container">
+        <div class="article-header glass">
+            <div class="article-meta">
+                <span class="article-tag" id="articleTag">日常</span>
+                <time id="articleDate">2026年6月3日</time>
+                <span class="article-views">👁️ <span id="viewCount">0</span> 阅读</span>
+            </div>
+            <h1 id="articleTitle">我的二次元入坑之旅</h1>
+            <div class="article-author">
+                <div class="author-avatar">✨</div>
+                <div class="author-info">
+                    <span class="author-name">星</span>
+                    <span class="author-desc">二次元爱好者 | 技术宅</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-cover" id="articleCover">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1200" alt="封面图" onerror="this.parentElement.innerHTML='<div class=cover-placeholder>🌸</div>'">
+        </div>
+
+        <div class="article-body glass" id="articleBody">
+            <p>从第一部动漫开始，到现在成为一个资深二次元爱好者，这一路走来有很多有趣的故事。今天想和大家分享一下我的入坑经历。</p>
+            
+            <h2>初识二次元</h2>
+            <p>记得第一次接触动漫是在小学的时候，那时候电视上在播放《龙珠》。虽然当时还小，看不太懂剧情，但那种热血沸腾的感觉至今难忘。悟空的成长、战斗的激情，在我幼小的心灵里种下了一颗种子。</p>
+            
+            <h2>正式入坑</h2>
+            <p>真正开始系统地看动漫是在初中。那时候同学推荐我看《死亡笔记》，一开始还觉得"动画片有什么好看的"，结果一看就停不下来了。夜神月和L的智力对决、对正义与邪恶的探讨，让我意识到动漫不仅仅是"小孩子看的东西"。</p>
+            
+            <blockquote>
+                "动漫是一种艺术形式，它能够表达真人影视难以呈现的想象力和情感。" —— 宫崎骏
+            </blockquote>
+            
+            <h2>二次元的影响</h2>
+            <p>二次元文化对我的影响是深远的。它不仅丰富了我的精神世界，还让我结识了很多志同道合的朋友。我们一起追番、一起讨论剧情、一起参加漫展，这些都是珍贵的回忆。</p>
+            
+            <p>同时，二次元也激发了我对绘画和写作的兴趣。虽然画得不好，写得也一般，但这个创作的过程本身就是一种享受。</p>
+            
+            <h2>推荐作品</h2>
+            <p>最后给大家推荐几部我个人非常喜欢的作品：</p>
+            <ul>
+                <li>《命运石之门》- 时间系科幻神作</li>
+                <li>《紫罗兰永恒花园》- 唯美治愈系</li>
+                <li>《进击的巨人》- 史诗级热血巨作</li>
+                <li>《鬼灭之刃》- 画面与剧情俱佳</li>
+                <li>《咒术回战》- 新生代热血代表</li>
+            </ul>
+            
+            <h2>结语</h2>
+            <p>二次元对我来说不仅仅是一种娱乐方式，更是一种生活态度。它教会我坚持、勇气、友情和爱。如果你还没有入坑，不妨找一部感兴趣的作品试试，也许你也会爱上这个精彩的世界。</p>
+            
+            <p class="article-end">—— 完 ——</p>
+        </div>
+
+        <!-- 文章导航 -->
+        <div class="article-nav glass">
+            <a href="#" class="prev-article" id="prevArticle">
+                <span class="nav-label">← 上一篇</span>
+                <span class="nav-title">用CSS实现毛玻璃效果</span>
+            </a>
+            <a href="#" class="next-article" id="nextArticle">
+                <span class="nav-label">下一篇 →</span>
+                <span class="nav-title">2026年必看动漫推荐</span>
+            </a>
+        </div>
+
+        <!-- 评论区 -->
+        <div class="comments-section glass">
+            <h3>💬 评论区</h3>
+            <div class="comment-form" id="commentForm">
+                <!-- 未登录提示 -->
+                <div class="login-tip" id="loginTip">
+                    <p>🌸 登录后才能发表评论哦~</p>
+                    <a href="login.html?from=article.html?id=" class="btn btn-primary">去登录</a>
+                </div>
+                <!-- 已登录表单 -->
+                <div class="logged-in-form" id="loggedInForm" style="display: none;">
+                    <div class="comment-user-info">
+                        <span class="comment-user-avatar" id="commentAvatar">🌸</span>
+                        <span class="comment-user-name" id="commentUserName">用户</span>
+                    </div>
+                    <textarea placeholder="说点什么..." id="commentText" rows="3"></textarea>
+                    <button class="btn btn-primary" onclick="addComment()">发表评论</button>
+                </div>
+            </div>
+            <div class="comments-list" id="commentsList"></div>
+        </div>
+    </article>
+
+    <!-- 页脚 -->
+    <footer class="footer glass">
+        <div class="footer-content">
+            <p>✨ 星の小窝 © 2026 | 用爱与代码构建 💖</p>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="#">关于</a>
+                <a href="#">博客</a>
+                <a href="#">联系</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="article.js"></script>
+</body>
+</html>

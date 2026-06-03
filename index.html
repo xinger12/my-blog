@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 星の小窝 - 个人博客</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景装饰粒子 -->
+    <div class="particles" id="particles"></div>
+
+    <!-- 飘落的樱花 -->
+    <div class="sakura-container" id="sakura"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar glass">
+        <div class="nav-brand">✨ 星の小窝</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">🏠 首页</a></li>
+            <li><a href="#about">👤 关于</a></li>
+            <li><a href="#blog">📝 博客</a></li>
+            <li><a href="#gallery">🖼️ 相册</a></li>
+            <li><a href="#contact">💌 联系</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content glass">
+            <div class="avatar-wrapper">
+                <img src="https://pic.imgdb.cn/item/65f1a5e79f6d683c95e1e5a2.jpg" alt="头像" class="avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23667eea%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22>星</text></svg>'">
+            </div>
+            <h1 class="glitch" data-text="欢迎来到星の小窝">欢迎来到星の小窝</h1>
+            <p class="typing-text">一个热爱生活、热爱技术的二次元爱好者 💫</p>
+            <div class="hero-buttons">
+                <a href="#blog" class="btn btn-primary">📖 阅读博客</a>
+                <a href="#about" class="btn btn-secondary">👋 认识我</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>向下滚动</p>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="section">
+        <h2 class="section-title">🌸 关于我</h2>
+        <div class="about-grid">
+            <div class="about-card glass">
+                <div class="card-icon">💻</div>
+                <h3>技术宅</h3>
+                <p>热爱编程，喜欢探索新技术，代码是另一种艺术表达方式。</p>
+            </div>
+            <div class="about-card glass">
+                <div class="card-icon">🎨</div>
+                <h3>二次元</h3>
+                <p>动漫、游戏、轻小说，二次元是最美好的精神家园。</p>
+            </div>
+            <div class="about-card glass">
+                <div class="card-icon">📸</div>
+                <h3>摄影爱好者</h3>
+                <p>喜欢用镜头记录生活中的美好瞬间，每张照片都是一个故事。</p>
+            </div>
+            <div class="about-card glass">
+                <div class="card-icon">🎵</div>
+                <h3>音乐控</h3>
+                <p>VOCALOID、J-POP、动漫OST，音乐是最好的陪伴。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 博客文章 -->
+    <section id="blog" class="section">
+        <h2 class="section-title">📝 最新文章</h2>
+        <div class="blog-grid">
+            <div id="blogListContainer"></div>
+        </div>
+    </section>
+
+    <!-- 图片相册 -->
+    <section id="gallery" class="section">
+        <h2 class="section-title">🖼️ 二次元相册</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item glass" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600" alt="二次元" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=height:250px>🌸 樱花少女</div>'">
+                <div class="gallery-overlay">
+                    <span>🌸 樱花少女</span>
+                </div>
+            </div>
+            <div class="gallery-item glass" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1613376023733-0a73315d9b06?w=600" alt="二次元" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=height:250px>🌙 月光幻想</div>'">
+                <div class="gallery-overlay">
+                    <span>🌙 月光幻想</span>
+                </div>
+            </div>
+            <div class="gallery-item glass" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1560972550-aba3456b5564?w=600" alt="二次元" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=height:250px>⭐ 星空物语</div>'">
+                <div class="gallery-overlay">
+                    <span>⭐ 星空物语</span>
+                </div>
+            </div>
+            <div class="gallery-item glass" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600" alt="二次元" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=height:250px>🎭 梦幻剧场</div>'">
+                <div class="gallery-overlay">
+                    <span>🎭 梦幻剧场</span>
+                </div>
+            </div>
+            <div class="gallery-item glass" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1607604276583-2ba05c2d6db8?w=600" alt="二次元" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=height:250px>🎮 游戏世界</div>'">
+                <div class="gallery-overlay">
+                    <span>🎮 游戏世界</span>
+                </div>
+            </div>
+            <div class="gallery-item glass" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?w=600" alt="二次元" onerror="this.parentElement.innerHTML='<div class=img-placeholder style=height:250px>🎪 奇幻冒险</div>'">
+                <div class="gallery-overlay">
+                    <span>🎪 奇幻冒险</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="section">
+        <h2 class="section-title">💌 联系我</h2>
+        <div class="contact-wrapper">
+            <div class="contact-card glass">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <div>
+                        <h4>邮箱</h4>
+                        <p>hello@example.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">💬</span>
+                    <div>
+                        <h4>QQ</h4>
+                        <p>123456789</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🐙</span>
+                    <div>
+                        <h4>GitHub</h4>
+                        <p>github.com/example</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form glass" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="你的名字" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="你的邮箱" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="想说的话..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">发送消息 ✉️</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer glass">
+        <div class="footer-content">
+            <p>✨ 星の小窝 © 2026 | 用爱与代码构建 💖</p>
+            <div class="footer-links">
+                <a href="#">首页</a>
+                <a href="#">关于</a>
+                <a href="#">博客</a>
+                <a href="#">联系</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 灯箱 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <!-- 回到顶部 -->
+    <button class="back-to-top glass" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script src="script.js"></script>
+    <script src="user-auth.js"></script>
+    <script src="index-dynamic.js"></script>
+</body>
+</html>

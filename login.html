@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录/注册 - 星の小窝</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="sakura-container" id="sakura"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar glass">
+        <div class="nav-brand">✨ 星の小窝</div>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 首页</a></li>
+            <li><a href="index.html#about">👤 关于</a></li>
+            <li><a href="index.html#blog">📝 博客</a></li>
+            <li><a href="index.html#gallery">🖼️ 相册</a></li>
+            <li><a href="index.html#contact">💌 联系</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- 登录/注册容器 -->
+    <div class="auth-container">
+        <!-- 登录卡片 -->
+        <div class="auth-card glass" id="loginCard">
+            <div class="auth-header">
+                <div class="auth-icon">🌸</div>
+                <h2>欢迎回来</h2>
+                <p>登录你的账号，参与互动</p>
+            </div>
+            <form class="auth-form" onsubmit="handleUserLogin(event)">
+                <div class="form-group">
+                    <label>👤 用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+                </div>
+                <div class="form-group">
+                    <label>🔑 密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">登 录</button>
+            </form>
+            <div class="auth-footer">
+                <p>还没有账号？<a href="#" onclick="showRegister()">立即注册</a></p>
+            </div>
+            <a href="index.html" class="back-link">← 返回首页</a>
+        </div>
+
+        <!-- 注册卡片 -->
+        <div class="auth-card glass" id="registerCard" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-icon">✨</div>
+                <h2>加入我们</h2>
+                <p>注册账号，开启你的旅程</p>
+            </div>
+            <form class="auth-form" onsubmit="handleUserRegister(event)">
+                <div class="form-group">
+                    <label>👤 用户名</label>
+                    <input type="text" id="regUsername" placeholder="2-16位字母数字" required minlength="2" maxlength="16">
+                </div>
+                <div class="form-group">
+                    <label>📧 邮箱（可选）</label>
+                    <input type="email" id="regEmail" placeholder="用于找回密码">
+                </div>
+                <div class="form-group">
+                    <label>🔑 密码</label>
+                    <input type="password" id="regPassword" placeholder="至少6位" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label>🔑 确认密码</label>
+                    <input type="password" id="regConfirm" placeholder="再次输入密码" required>
+                </div>
+                <div class="form-group">
+                    <label>🎨 选择头像</label>
+                    <div class="avatar-selector">
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🌸" checked>
+                            <span>🌸</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🎮">
+                            <span>🎮</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="📚">
+                            <span>📚</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🎵">
+                            <span>🎵</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🌟">
+                            <span>🌟</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🎨">
+                            <span>🎨</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🐱">
+                            <span>🐱</span>
+                        </label>
+                        <label class="avatar-option">
+                            <input type="radio" name="avatar" value="🌙">
+                            <span>🌙</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">注 册</button>
+            </form>
+            <div class="auth-footer">
+                <p>已有账号？<a href="#" onclick="showLogin()">去登录</a></p>
+            </div>
+            <a href="index.html" class="back-link">← 返回首页</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="user-auth.js"></script>
+</body>
+</html>
